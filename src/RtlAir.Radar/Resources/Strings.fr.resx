@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="LanguageLabel" xml:space="preserve"><value>Langue</value></data>
+  <data name="DeviceLabel" xml:space="preserve"><value>Appareil</value></data>
+  <data name="DeviceChecking" xml:space="preserve"><value>Vérification…</value></data>
+  <data name="DeviceConnected" xml:space="preserve"><value>Connecté</value></data>
+  <data name="DeviceNotConnected" xml:space="preserve"><value>Non connecté</value></data>
+  <data name="DeviceReceiving" xml:space="preserve"><value>Réception en cours</value></data>
+  <data name="DeviceDriverMissing" xml:space="preserve"><value>Pilote manquant</value></data>
+  <data name="DeviceModelLabel" xml:space="preserve"><value>Modèle</value></data>
+  <data name="DeviceTunerLabel" xml:space="preserve"><value>Tuner</value></data>
+  <data name="GainLabel" xml:space="preserve"><value>Gain du tuner</value></data>
+  <data name="StatsAircraft" xml:space="preserve"><value>Aéronefs</value></data>
+  <data name="StatsPositioned" xml:space="preserve"><value>Avec position</value></data>
+  <data name="StatsMessages" xml:space="preserve"><value>Messages / s</value></data>
+  <data name="ListLabel" xml:space="preserve"><value>Aéronefs</value></data>
+  <data name="ListEmpty" xml:space="preserve"><value>Aucun aéronef pour l’instant. Démarrez la réception et placez l’antenne près d’une fenêtre.</value></data>
+  <data name="Start" xml:space="preserve"><value>Démarrer</value></data>
+  <data name="Stop" xml:space="preserve"><value>Arrêter</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>Prêt. Appuyez sur Démarrer pour recevoir.</value></data>
+  <data name="StatusDemo" xml:space="preserve"><value>Mode démo : aéronefs simulés, pas de données réelles</value></data>
+  <data name="StatusReceiving" xml:space="preserve"><value>Réception ADS-B sur 1090 MHz</value></data>
+  <data name="ErrorDeviceNotFound" xml:space="preserve"><value>RTL-SDR introuvable. Vérifiez la connexion et le pilote WinUSB.</value></data>
+  <data name="ErrorOpenFailed" xml:space="preserve"><value>Impossible d’ouvrir le RTL-SDR. Une autre application l’utilise peut-être.</value></data>
+  <data name="ErrorDriverMissing" xml:space="preserve"><value>rtlsdr.dll est introuvable. Voir README.md.</value></data>
+  <data name="ErrorDeviceLost" xml:space="preserve"><value>Le RTL-SDR ne répond plus. A-t-il été débranché ?</value></data>
+  <data name="ErrorOperationFailed" xml:space="preserve"><value>Erreur de l’appareil : {0}</value></data>
+  <data name="ErrorMap" xml:space="preserve"><value>Impossible de charger la carte : {0}</value></data>
+  <data name="StatsStations" xml:space="preserve"><value>Stations</value></data>
+  <data name="StatsPackets" xml:space="preserve"><value>Paquets</value></data>
+  <data name="ListLabelAprs" xml:space="preserve"><value>Stations</value></data>
+  <data name="ListEmptyAprs" xml:space="preserve"><value>Aucune station pour l’instant. Les paquets peuvent être espacés de plusieurs minutes, laissez la réception tourner un moment.</value></data>
+  <data name="StatusReceivingAprs" xml:space="preserve"><value>Réception APRS sur {0:F2} MHz ({1} bps)</value></data>
+  <data name="StatusDemoAprs" xml:space="preserve"><value>Mode démo : stations simulées, pas de données réelles</value></data>
+  <data name="AgeSeconds" xml:space="preserve"><value>il y a {0} s</value></data>
+  <data name="AgeMinutes" xml:space="preserve"><value>il y a {0} min</value></data>
+  <data name="DetailsLabel" xml:space="preserve"><value>Détails du vol</value></data>
+  <data name="DetailsRegistration" xml:space="preserve"><value>Immatriculation</value></data>
+  <data name="DetailsType" xml:space="preserve"><value>Type</value></data>
+  <data name="DetailsOwner" xml:space="preserve"><value>Propriétaire</value></data>
+  <data name="DetailsCountry" xml:space="preserve"><value>Pays</value></data>
+  <data name="DetailsIcao" xml:space="preserve"><value>Adresse</value></data>
+  <data name="DetailsTrack" xml:space="preserve"><value>Route</value></data>
+  <data name="DetailsPosition" xml:space="preserve"><value>Position</value></data>
+  <data name="DetailsLooking" xml:space="preserve"><value>Recherche…</value></data>
+  <data name="DetailsNoCallsign" xml:space="preserve"><value>Indicatif pas encore reçu : impossible de rechercher la route.</value></data>
+  <data name="DetailsRouteUnknown" xml:space="preserve"><value>Aucune route enregistrée pour cet indicatif.</value></data>
+  <data name="DetailsAircraftUnknown" xml:space="preserve"><value>Cet aéronef n’est pas dans la base de données.</value></data>
+  <data name="DetailsFailed" xml:space="preserve"><value>Échec de la recherche. Vérifiez la connexion Internet.</value></data>
+  <data name="DetailsSource" xml:space="preserve"><value>Données de route et d’appareil : adsbdb.com. La route est celle enregistrée pour l’indicatif.</value></data>
+</root>

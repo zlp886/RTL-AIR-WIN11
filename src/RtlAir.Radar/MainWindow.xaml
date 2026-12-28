@@ -143,6 +143,72 @@
                           ItemsSource="{Binding Languages}" DisplayMemberPath="NativeName"
                           SelectedItem="{Binding SelectedLanguage}" />
             </Grid>
+            <!-- Details of the selected aircraft: the route and the airframe from adsbdb, then what was received. -->
+            <!-- 選択中の航空機の詳細：adsbdb から得た経路と機体、続いて受信した内容。 -->
+            <Border DockPanel.Dock="Bottom" Style="{StaticResource Card}" Padding="16,14,16,12"
+                    DataContext="{Binding Details}"
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel>
+                    <Grid>
+                        <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc DetailsLabel}" />
+                        <TextBlock Style="{StaticResource Value}" FontWeight="SemiBold" Text="{Binding Title}" />
+                    </Grid>
+                    <StackPanel Margin="0,6,0,10"
+                                Visibility="{Binding HasRoute, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Style="{StaticResource Stat}" Text="{Binding RouteText}" ToolTip="{Binding RouteTooltip}" />
+                        <TextBlock FontSize="12" TextTrimming="CharacterEllipsis"
+                                   Text="{Binding RouteCitiesText}" ToolTip="{Binding RouteTooltip}" />
+                        <TextBlock Style="{StaticResource Caption}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
+                                   Text="{Binding AirlineText}" ToolTip="{Binding AirlineText}"
+                                   Visibility="{Binding HasAirline, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Caption}" Margin="0,6,0,10" TextWrapping="Wrap"
+                               Text="{Binding RouteStatusText}"
+                               Visibility="{Binding HasRouteStatus, Converter={StaticResource BoolToVisibility}}" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Style="{StaticResource Caption}" Margin="0,0,12,4" Text="{loc:Loc DetailsRegistration}" />
+                        <TextBlock Grid.Row="0" Grid.Column="1" FontSize="12" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis"
+                                   Text="{Binding RegistrationText}" ToolTip="{Binding RegistrationText}" />
+                        <TextBlock Grid.Row="1" Style="{StaticResource Caption}" Margin="0,0,12,4" Text="{loc:Loc DetailsType}" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" FontSize="12" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis"
+                                   Text="{Binding TypeText}" ToolTip="{Binding TypeText}" />
+                        <TextBlock Grid.Row="2" Style="{StaticResource Caption}" Margin="0,0,12,4" Text="{loc:Loc DetailsOwner}" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" FontSize="12" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis"
+                                   Text="{Binding OwnerText}" ToolTip="{Binding OwnerText}" />
+                        <TextBlock Grid.Row="3" Style="{StaticResource Caption}" Margin="0,0,12,4" Text="{loc:Loc DetailsCountry}" />
+                        <TextBlock Grid.Row="3" Grid.Column="1" FontSize="12" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis"
+                                   Text="{Binding CountryText}" ToolTip="{Binding CountryText}" />
+                        <TextBlock Grid.Row="4" Style="{StaticResource Caption}" Margin="0,0,12,4" Text="{loc:Loc DetailsIcao}" />
+                        <TextBlock Grid.Row="4" Grid.Column="1" FontSize="12" HorizontalAlignment="Right"
+                                   Text="{Binding IcaoText}" />
+                        <TextBlock Grid.Row="5" Style="{StaticResource Caption}" Margin="0,0,12,4" Text="{loc:Loc DetailsTrack}" />
+                        <TextBlock Grid.Row="5" Grid.Column="1" FontSize="12" HorizontalAlignment="Right"
+                                   Text="{Binding TrackText}" />
+                        <TextBlock Grid.Row="6" Style="{StaticResource Caption}" Margin="0,0,12,4" Text="{loc:Loc DetailsPosition}" />
+                        <TextBlock Grid.Row="6" Grid.Column="1" FontSize="12" HorizontalAlignment="Right"
+                                   Text="{Binding PositionText}" />
+                    </Grid>
+                    <TextBlock Style="{StaticResource Caption}" Margin="0,4,0,0" TextWrapping="Wrap"
+                               Text="{Binding AircraftStatusText}"
+                               Visibility="{Binding HasAircraftStatus, Converter={StaticResource BoolToVisibility}}" />
+                    <TextBlock Margin="0,6,0,0" FontSize="11" TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                               Text="{loc:Loc DetailsSource}" />
+                </StackPanel>
+            </Border>
         <Border Style="{StaticResource Card}" Padding="12,16,12,8">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Top" Style="{StaticResource Caption}" Margin="4,0,0,8"

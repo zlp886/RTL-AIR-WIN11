@@ -191,6 +191,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
     {
         _selectedAircraft = null;
         _selectedStation = null;
+        Details.Show(null);
         Aircraft.Clear();
         Stations.Clear();
         _messagesPerSecond = 0;
@@ -240,11 +241,18 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         {
             row.Refresh();
         }
+        Details.Update();
     }
 
     public ObservableCollection<AircraftRow> Aircraft { get; } = [];
 
     public ObservableCollection<StationRow> Stations { get; } = [];
+
+    /// <summary>
+    /// The details card of the selected aircraft, including what the adsbdb database knows about it.
+    /// 選択中の航空機の詳細カード。adsbdb のデータベースにある情報も含む。
+    /// </summary>
+    public AircraftDetailsViewModel Details { get; } = new();
 
     // ---- List / リスト ----
 
@@ -259,6 +267,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
             }
             _selectedAircraft = value;
             Notify();
+            Details.Show(value);
             // Selected by clicking in the list, so move the map to it.
             // リストでクリックして選んだので、地図をそこへ移動する。
             SelectionChanged?.Invoke(value?.Icao, true);
@@ -273,8 +282,17 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
     {
         _selectedAircraft = Aircraft.FirstOrDefault(a => a.Icao == icao);
         Notify(nameof(SelectedAircraft));
+        Details.Show(_selectedAircraft);
         SelectionChanged?.Invoke(_selectedAircraft?.Icao, false);
     }
+
+    private string? _pendingSelection;
+
+    /// <summary>
+    /// Development: selects the aircraft with this address as soon as it shows up in the list.
+    /// 開発用：このアドレスの航空機がリストに現れたら、すぐに選択する。
+    /// </summary>
+    public void SelectWhenSeen(string? icao) => _pendingSelection = icao?.ToUpperInvariant();
 
     public StationRow? SelectedStation
     {
@@ -413,10 +431,17 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
                 {
                     _selectedAircraft = null;
                     Notify(nameof(SelectedAircraft));
+                    Details.Show(null);
                 }
                 Aircraft.RemoveAt(i);
             }
         }
+        if (_pendingSelection is not null && Aircraft.FirstOrDefault(a => a.Icao == _pendingSelection) is { } wanted)
+        {
+            _pendingSelection = null;
+            SelectedAircraft = wanted;
+        }
+        Details.Update();
         MapUpdateRequested?.Invoke([.. Aircraft.Where(a => a.HasPosition)]);
     }
 
@@ -620,6 +645,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         _gainTimer.Stop();
         _adsb.Dispose();
         _aprs.Dispose();
+        Details.Dispose();
     }
 
     private void Toggle()

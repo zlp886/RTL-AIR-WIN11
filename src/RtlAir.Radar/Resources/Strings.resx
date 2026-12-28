@@ -48,4 +48,21 @@
   <data name="SpeedKmhValue" xml:space="preserve"><value>{0:F0} km/h</value></data>
   <data name="AgeSeconds" xml:space="preserve"><value>{0} s ago</value></data>
   <data name="AgeMinutes" xml:space="preserve"><value>{0} min ago</value></data>
+  <data name="DetailsLabel" xml:space="preserve"><value>Flight details</value></data>
+  <data name="DetailsRegistration" xml:space="preserve"><value>Registration</value></data>
+  <data name="DetailsType" xml:space="preserve"><value>Type</value></data>
+  <data name="DetailsOwner" xml:space="preserve"><value>Owner</value></data>
+  <data name="DetailsCountry" xml:space="preserve"><value>Country</value></data>
+  <data name="DetailsIcao" xml:space="preserve"><value>Address</value></data>
+  <data name="DetailsTrack" xml:space="preserve"><value>Track</value></data>
+  <data name="DetailsPosition" xml:space="preserve"><value>Position</value></data>
+  <data name="RouteValue" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="TrackValue" xml:space="preserve"><value>{0:F0}°</value></data>
+  <data name="PositionValue" xml:space="preserve"><value>{0:F4}, {1:F4}</value></data>
+  <data name="DetailsLooking" xml:space="preserve"><value>Looking up…</value></data>
+  <data name="DetailsNoCallsign" xml:space="preserve"><value>No callsign received yet, so the route cannot be looked up.</value></data>
+  <data name="DetailsRouteUnknown" xml:space="preserve"><value>No route on record for this callsign.</value></data>
+  <data name="DetailsAircraftUnknown" xml:space="preserve"><value>This aircraft is not in the database.</value></data>
+  <data name="DetailsFailed" xml:space="preserve"><value>Lookup failed. Check the internet connection.</value></data>
+  <data name="DetailsSource" xml:space="preserve"><value>Route and airframe data: adsbdb.com. The route is the one on record for the callsign.</value></data>
 </root>

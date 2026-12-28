@@ -48,6 +48,9 @@ public static class L10n
     [
         new("en", "English"),
         new("ja", "日本語"),
+        new("zh-Hans", "简体中文"),
+        new("fr", "Français"),
+        new("de", "Deutsch"),
     ];
 
     public static Language Current { get; private set; } = LoadInitial();
@@ -113,7 +116,16 @@ public static class L10n
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
         }
-        return Find(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) ?? Languages[0];
+        // Walks from the specific culture to its parents, so that zh-CN finds zh-Hans and fr-CA finds fr.
+        // 具体的なカルチャから親へたどる。zh-CN が zh-Hans に、fr-CA が fr に一致するようにするため。
+        for (CultureInfo culture = CultureInfo.CurrentUICulture; culture.Name.Length > 0; culture = culture.Parent)
+        {
+            if (Find(culture.Name) is { } match)
+            {
+                return match;
+            }
+        }
+        return Languages[0];
     }
 }
 

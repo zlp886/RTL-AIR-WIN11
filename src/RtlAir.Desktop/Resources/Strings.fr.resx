@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="LanguageLabel" xml:space="preserve"><value>Langue</value></data>
+  <data name="FrequencyLabel" xml:space="preserve"><value>Fréquence</value></data>
+  <data name="StepDownTip" xml:space="preserve"><value>Descendre d’un pas</value></data>
+  <data name="StepUpTip" xml:space="preserve"><value>Monter d’un pas</value></data>
+  <data name="GainLabel" xml:space="preserve"><value>Gain du tuner</value></data>
+  <data name="VolumeLabel" xml:space="preserve"><value>Volume</value></data>
+  <data name="VolumeValue" xml:space="preserve"><value>{0:F0} %</value></data>
+  <data name="SignalLabel" xml:space="preserve"><value>Signal</value></data>
+  <data name="DeviceLabel" xml:space="preserve"><value>Appareil</value></data>
+  <data name="DeviceChecking" xml:space="preserve"><value>Vérification…</value></data>
+  <data name="DeviceConnected" xml:space="preserve"><value>Connecté</value></data>
+  <data name="DeviceNotConnected" xml:space="preserve"><value>Non connecté</value></data>
+  <data name="DeviceReceiving" xml:space="preserve"><value>Réception en cours</value></data>
+  <data name="DeviceDriverMissing" xml:space="preserve"><value>Pilote manquant</value></data>
+  <data name="DeviceModelLabel" xml:space="preserve"><value>Modèle</value></data>
+  <data name="DeviceTunerLabel" xml:space="preserve"><value>Tuner</value></data>
+  <data name="StationsLabel" xml:space="preserve"><value>Présélections</value></data>
+  <data name="RegionKanto" xml:space="preserve"><value>Kanto (Tokyo)</value></data>
+  <data name="RegionKansai" xml:space="preserve"><value>Kansai (Osaka)</value></data>
+  <data name="RegionChukyo" xml:space="preserve"><value>Chukyo (Nagoya)</value></data>
+  <data name="Start" xml:space="preserve"><value>Démarrer</value></data>
+  <data name="Stop" xml:space="preserve"><value>Arrêter</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>Prêt. Appuyez sur Démarrer pour écouter.</value></data>
+  <data name="StatusPlaying" xml:space="preserve"><value>Réception de {0} MHz ({1})</value></data>
+  <data name="StatusOverload" xml:space="preserve"><value>Le signal sature. Baissez le gain du tuner.</value></data>
+  <data name="ErrorDeviceNotFound" xml:space="preserve"><value>RTL-SDR introuvable. Vérifiez qu’il est branché et que le pilote WinUSB est installé.</value></data>
+  <data name="ErrorOpenFailed" xml:space="preserve"><value>Impossible d’ouvrir le RTL-SDR. Un autre programme l’utilise peut-être.</value></data>
+  <data name="ErrorDriverMissing" xml:space="preserve"><value>rtlsdr.dll est introuvable. Voir README.md.</value></data>
+  <data name="ErrorDeviceLost" xml:space="preserve"><value>Le RTL-SDR ne répond plus. A-t-il été débranché ?</value></data>
+  <data name="ErrorOperationFailed" xml:space="preserve"><value>Erreur de l’appareil : {0}</value></data>
+  <data name="ErrorAudio" xml:space="preserve"><value>Impossible d’ouvrir la sortie audio : {0}</value></data>
+  <data name="StatusWaiting" xml:space="preserve"><value>Veille sur {0} MHz ({1}), en attente d’un signal</value></data>
+  <data name="ModeLabel" xml:space="preserve"><value>Mode</value></data>
+  <data name="ModeFm" xml:space="preserve"><value>Radio FM</value></data>
+  <data name="ModeUv" xml:space="preserve"><value>U/V</value></data>
+  <data name="ModeAir" xml:space="preserve"><value>Bande aviation</value></data>
+  <data name="SquelchLabel" xml:space="preserve"><value>Squelch</value></data>
+  <data name="SquelchTip" xml:space="preserve"><value>Coupe le bruit quand personne n’émet</value></data>
+  <data name="RegionHaneda" xml:space="preserve"><value>Haneda (RJTT)</value></data>
+  <data name="RegionNarita" xml:space="preserve"><value>Narita (RJAA)</value></data>
+  <data name="RegionAirCommon" xml:space="preserve"><value>Commun</value></data>
+  <data name="RegionAmateur" xml:space="preserve"><value>Radioamateur</value></data>
+  <data name="RegionTokusho" xml:space="preserve"><value>Sans licence 422 MHz</value></data>
+</root>

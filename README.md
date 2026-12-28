@@ -28,10 +28,11 @@ This is a personal learning project. The presets and a few defaults are for Japa
 - **Signal list**: the list at the top left chooses between ADS-B, APRS 1200 bps and APRS 9600 bps. It can be changed while reception is stopped.
 - **Map**: aircraft and stations are drawn on an embedded OpenStreetMap view, with a short trail. This needs an internet connection.
 - **List**: selecting an aircraft or station in the list moves the map to it, and clicking one on the map selects it in the list.
+- **Flight details**: selecting an aircraft opens a card with its route, airline, registration, type and owner, looked up in [adsbdb](https://www.adsbdb.com). This needs an internet connection, and sends the address and callsign of the selected aircraft to that service; aircraft that are not selected are not looked up.
 
 Both apps share one RTL-SDR, so only one of them can receive at a time.
 
-The interface is available in English and Japanese. It starts in the Windows display language, and can be switched at any time from the language list at the bottom right. The choice is remembered and shared by both apps.
+The interface is available in English, Japanese, Simplified Chinese, French and German. It starts in the Windows display language, and can be switched at any time from the language list at the bottom right. The choice is remembered and shared by both apps.
 
 ## Requirements
 
@@ -175,6 +176,7 @@ You can also tune to any frequency by typing it, without a preset.
 - [NAudio](https://github.com/naudio/NAudio): audio output.
 - [Leaflet](https://leafletjs.com) 1.9.4: map display, bundled in `src/RtlAir.Radar/Assets/map/vendor/`.
 - Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+- [adsbdb](https://www.adsbdb.com): aircraft and flight route lookups, queried over its public API at run time.
 
 ## License
 

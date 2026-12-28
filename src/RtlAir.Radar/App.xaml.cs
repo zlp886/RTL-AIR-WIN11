@@ -26,6 +26,14 @@ public partial class App : Application
     public static string? Signal { get; private set; }
 
     /// <summary>
+    /// Development: startup argument --select address (six hexadecimal digits) selects that aircraft
+    /// as soon as it is received, which opens its details card.
+    /// 開発用：起動引数 --select アドレス（16 進 6 桁）。その航空機を受信したらすぐに選択し、
+    /// 詳細カードを開く。
+    /// </summary>
+    public static string? Select { get; private set; }
+
+    /// <summary>
     /// Development: startup argument --screenshot path. The window opens off-screen, and after a while
     /// saves its own interface as a PNG and exits. The map is drawn by the embedded browser, so it is saved
     /// as a separate picture with the same name plus a -map suffix. Only this window's content is rendered.
@@ -55,6 +63,7 @@ public partial class App : Application
         AutoPlay = e.Args.Contains("--play");
         Demo = e.Args.Contains("--demo");
         Signal = ValueOf(e.Args, "--signal");
+        Select = ValueOf(e.Args, "--select");
         // Development: --lang en|ja shows that language for this run without saving the choice.
         // 開発用：--lang en|ja は、選択を保存せずに今回だけその言語で表示する。
         ScreenshotLanguage = Localization.L10n.Find(ValueOf(e.Args, "--screenshot-lang"));

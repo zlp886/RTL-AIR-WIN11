@@ -32,6 +32,7 @@ public partial class MainWindow : Window
         _viewModel.StationSelectionChanged += (name, moveMap) =>
             RunScript($"selectStation({JsonSerializer.Serialize(name)}, {(moveMap ? "true" : "false")})");
         _viewModel.SelectSignal(App.Signal);
+        _viewModel.SelectWhenSeen(App.Select);
         Closed += (_, _) => _viewModel.Dispose();
 
         if (App.ScreenshotPath is not null)
