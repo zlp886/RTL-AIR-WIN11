@@ -2,6 +2,44 @@
 
 English | [日本語](README.ja.md)
 
+## Legal Notice
+
+**Read this section before using, building, or redistributing this project. This notice is written in English, and the English text prevails over any translation.**
+
+### License
+
+Copyright (c) 2026 zlp886.
+
+RTL-AIR is released under the MIT License: you may use, copy, modify, and redistribute it, provided that the copyright notice and the permission notice are kept in all copies or substantial portions of the software. The full license text is in [LICENSE](LICENSE).
+
+SPDX-License-Identifier: `MIT`
+
+Third-party components keep their own licenses, listed under [Third-party components](#third-party-components).
+
+### No warranty and no liability
+
+This software is provided "as is", WITHOUT WARRANTY OF ANY KIND, express or implied, including but not limited to the warranties of MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE and NONINFRINGEMENT. To the maximum extent permitted by applicable law, the authors and contributors accept no liability for any claim, damage, loss, penalty, or legal consequence arising from the use, misuse, or inability to use this software, or from the use of any data it receives or displays. See the [LICENSE](LICENSE).
+
+### Lawful use only
+
+This project must be used only within the legal framework of the country or region where it is used.
+
+- The rules on receiving, decoding, recording, displaying, and sharing radio signals differ between countries and regions. This applies to everything these apps can receive: aeronautical voice communications, ADS-B, amateur radio, and APRS. In some places these activities are restricted, require a licence, or are prohibited.
+- In many countries, including Japan, listening to radio communications may be permitted while disclosing their existence or content to others, or making use of them, is not. Recording, transcribing, publishing, or streaming what you receive may be unlawful even where listening is lawful.
+- Before using this software, you must find out which laws and regulations apply to you and comply with them. This includes radio and telecommunications law, aviation law, privacy and data protection law, and import or export rules for radio equipment.
+- You alone are responsible for how you use this software. If such use is not lawful where you are, do not use it.
+- The authors and contributors do not encourage or support any unlawful use and accept no responsibility for it.
+
+### Not for navigation or safety
+
+The displayed data and the received audio may be incomplete, delayed, or wrong. They must not be used for air navigation, air traffic control, collision avoidance, or any other safety-related purpose.
+
+### No affiliation
+
+This project is an independent hobby and educational project. It is not affiliated with or endorsed by any aviation authority, air navigation service provider, airline, or hardware manufacturer.
+
+---
+
 Two Windows 11 desktop apps for the RTL-SDR Blog V4, written in C# and WPF. The device driver is the stock `librtlsdr`; the demodulation and decoding are written from scratch.
 
 This is a personal learning project. The presets and a few defaults are for Japan; see [Using it outside Japan](#using-it-outside-japan) to adapt them.
