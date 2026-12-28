@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- The FM front end, the bit clock and the HDLC framing are shared with APRS. -->
+  <!-- FM のフロントエンド、ビットクロック、HDLC のフレーム処理は APRS と共用する。 -->
+  <ItemGroup>
+    <ProjectReference Include="..\RtlAir.Aprs\RtlAir.Aprs.csproj" />
+    <ProjectReference Include="..\RtlAir.Dsp\RtlAir.Dsp.csproj" />
+  </ItemGroup>
+
+</Project>

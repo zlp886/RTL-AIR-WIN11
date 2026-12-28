@@ -44,6 +44,10 @@ public sealed class AdsbReceiver : IRadarReceiver
     /// </summary>
     public long MessageCount => Interlocked.Read(ref _messages);
 
+    public MessageLog Log { get; } = new();
+
+    public bool TryTakeLog(out string line) => Log.TryTake(out line);
+
     public IReadOnlyList<double> SupportedGainsDb { get; private set; } = [];
     public string DeviceModel { get; private set; } = "";
     public string TunerName { get; private set; } = "";
@@ -67,6 +71,7 @@ public sealed class AdsbReceiver : IRadarReceiver
             _demodulator = new ModeSDemodulator();
             Interlocked.Exchange(ref _messages, 0);
             Tracker.Clear();
+            Log.Clear();
             ModeSDemodulator demodulator = _demodulator;
 
             device.StreamFailed += () => DeviceLost?.Invoke();
@@ -96,6 +101,7 @@ public sealed class AdsbReceiver : IRadarReceiver
         {
             Interlocked.Increment(ref _messages);
             Tracker.Update(message, DateTime.UtcNow);
+            Log.Add(MessageLog.Describe(message));
         }
     }
 }

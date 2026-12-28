@@ -24,7 +24,7 @@ This software is provided "as is", WITHOUT WARRANTY OF ANY KIND, express or impl
 
 This project must be used only within the legal framework of the country or region where it is used.
 
-- The rules on receiving, decoding, recording, displaying, and sharing radio signals differ between countries and regions. This applies to everything these apps can receive: aeronautical voice communications, ADS-B, amateur radio, and APRS. In some places these activities are restricted, require a licence, or are prohibited.
+- The rules on receiving, decoding, recording, displaying, and sharing radio signals differ between countries and regions. This applies to everything these apps can receive: aeronautical voice communications, ADS-B, amateur radio, APRS, and marine AIS. In some places these activities are restricted, require a licence, or are prohibited.
 - In many countries, including Japan, listening to radio communications may be permitted while disclosing their existence or content to others, or making use of them, is not. Recording, transcribing, publishing, or streaming what you receive may be unlawful even where listening is lawful.
 - Before using this software, you must find out which laws and regulations apply to you and comply with them. This includes radio and telecommunications law, aviation law, privacy and data protection law, and import or export rules for radio equipment.
 - You alone are responsible for how you use this software. If such use is not lawful where you are, do not use it.
@@ -57,13 +57,16 @@ This is a personal learning project. The presets and a few defaults are for Japa
 - **Spectrum and waterfall**: click anywhere on it to tune.
 - **Presets**: one click to tune to an FM station or an airport frequency.
 
-### RTL-AIR Radar (ADS-B and APRS)
+### RTL-AIR Radar (ADS-B, APRS and AIS)
 
 ![RTL-AIR Radar](screenshots/radar.png)
 
 - **ADS-B**: decodes 1090 MHz ADS-B, giving callsign, altitude, speed, heading and position.
 - **APRS**: decodes amateur radio position packets at 1200 bps (144.64 MHz) or 9600 bps (144.66 MHz), giving callsign, position, speed, course and comment. Receive only.
-- **Signal list**: the list at the top left chooses between ADS-B, APRS 1200 bps and APRS 9600 bps. It can be changed while reception is stopped.
+- **AIS**: decodes the position reports of ships on 161.975 MHz and 162.025 MHz, both channels at the same time, giving name, kind of ship, position, speed, course and destination. Shore stations and aids to navigation are shown too.
+- **Function menu**: the menu on the far left switches between ADS-B, APRS 1200 bps, APRS 9600 bps, AIS and IQ recording. It can be changed while reception is stopped.
+- **Message log**: the panel under the map lists each decoded message as it arrives, one per line.
+- **IQ recording**: records the raw samples at a chosen frequency (8-bit IQ, 960 kHz, 1–60 s) into `Documents\RtlAir\recordings`, then reports the level, the clipping, and how far the signal stands above the noise floor.
 - **Map**: aircraft and stations are drawn on an embedded OpenStreetMap view, with a short trail. This needs an internet connection.
 - **List**: selecting an aircraft or station in the list moves the map to it, and clicking one on the map selects it in the list.
 - **Flight details**: selecting an aircraft opens a card with its route, airline, registration, type and owner, looked up in [adsbdb](https://www.adsbdb.com). This needs an internet connection, and sends the address and callsign of the selected aircraft to that service; aircraft that are not selected are not looked up.
@@ -92,6 +95,7 @@ How that small antenna did in each band, indoors in Tokyo:
 | FM broadcast (around 80 MHz) | Far too short for this band, but strong local stations still came in about 25 dB above the noise floor. |
 | Airband (118–137 MHz) | Tower and ATIS of a nearby airport were clearly readable with the antenna by a window. |
 | U/V and APRS (144 / 430 MHz) | This is the band it is designed for. Not yet tested with a real signal. |
+| AIS (162 MHz) | Close to the 144 MHz band it is designed for. Not yet tested with a real signal. |
 | ADS-B (1090 MHz) | Close to its 1200 MHz design band. Behind thick glass only a few aircraft were received, and at times none. |
 
 Placement matters more than the antenna itself. Airband and ADS-B signals are line-of-sight, so put the antenna by a window or outdoors with a view of the sky. For better FM broadcast reception, a longer antenna such as the telescopic dipole sold with the RTL-SDR Blog V4 kit is a better match.
@@ -124,7 +128,7 @@ From the repository root:
 # Receiver
 dotnet run --project src/RtlAir.Desktop -c Release
 
-# ADS-B and APRS radar
+# ADS-B, APRS and AIS radar
 dotnet run --project src/RtlAir.Radar -c Release
 ```
 
@@ -195,10 +199,10 @@ You can also tune to any frequency by typing it, without a preset.
 | `src/RtlAir.Dsp` | Filters, FM / AM / narrowband FM demodulators, spectrum analyzer |
 | `src/RtlAir.Adsb` | Mode S demodulator, ADS-B decoder, aircraft tracker |
 | `src/RtlAir.Aprs` | 1200 and 9600 bps packet demodulators, AX.25 frames, APRS decoder, station tracker |
+| `src/RtlAir.Ais` | Two-channel AIS demodulator, message decoder, ship tracker |
 | `src/RtlAir.Desktop` | The receiver app (`RtlAir.exe`) |
-| `src/RtlAir.Radar` | The ADS-B and APRS app (`RtlAirRadar.exe`) |
-| `src/RtlAir.Recorder` | Command-line tool for recording IQ samples and printing ADS-B aircraft or APRS packets |
-| `tests/` | Unit tests for the DSP, ADS-B and APRS libraries |
+| `src/RtlAir.Radar` | The ADS-B, APRS and AIS app, with IQ recording (`RtlAirRadar.exe`) |
+| `tests/` | Unit tests for the DSP, ADS-B, APRS and AIS libraries |
 
 ## Status
 
@@ -206,6 +210,7 @@ You can also tune to any frequency by typing it, without a preset.
 - The U/V mode has not been tested with a real signal yet.
 - The ADS-B decoder has received real aircraft. The map view has only been tested with simulated aircraft so far.
 - APRS has only been tested with synthesized signals and simulated stations, not with a real signal yet.
+- AIS has only been tested with published sample messages, synthesized signals and simulated ships, not with a real signal yet.
 - Not implemented yet: FM stereo, saving the frequency and other settings between runs, 433 MHz sensor decoding.
 
 ## Third-party components

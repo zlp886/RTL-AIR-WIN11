@@ -21,6 +21,12 @@ public interface IRadarReceiver : IDisposable
     /// </summary>
     long MessageCount { get; }
 
+    /// <summary>
+    /// Takes the next line of the message log, if there is one. See <see cref="MessageLog"/>.
+    /// メッセージログの次の行があれば取り出す。<see cref="MessageLog"/> を参照。
+    /// </summary>
+    bool TryTakeLog(out string line);
+
     IReadOnlyList<double> SupportedGainsDb { get; }
     string DeviceModel { get; }
     string TunerName { get; }
@@ -69,6 +75,10 @@ public sealed class AprsReceiver : IRadarReceiver
 
     public long MessageCount => Interlocked.Read(ref _packets);
 
+    public MessageLog Log { get; } = new();
+
+    public bool TryTakeLog(out string line) => Log.TryTake(out line);
+
     public IReadOnlyList<double> SupportedGainsDb { get; private set; } = [];
     public string DeviceModel { get; private set; } = "";
     public string TunerName { get; private set; } = "";
@@ -92,6 +102,7 @@ public sealed class AprsReceiver : IRadarReceiver
             var demodulator = new AprsDemodulator(Channel.Baud);
             Interlocked.Exchange(ref _packets, 0);
             Tracker.Clear();
+            Log.Clear();
 
             device.StreamFailed += () => DeviceLost?.Invoke();
             device.Start(iq => demodulator.Process(iq, OnFrame));
@@ -120,6 +131,7 @@ public sealed class AprsReceiver : IRadarReceiver
         {
             Interlocked.Increment(ref _packets);
             Tracker.Update(packet, DateTime.UtcNow);
+            Log.Add(MessageLog.Describe(packet));
         }
     }
 }

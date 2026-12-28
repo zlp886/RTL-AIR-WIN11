@@ -31,6 +31,12 @@ public sealed class FmBaseband
     private readonly double _channelBandwidthHz;
     private float[] _rawI = [], _rawQ = [], _midI = [], _midQ = [], _wideI = [], _wideQ = [], _chanI = [], _chanQ = [], _output = [];
     private int _mixPhase;
+    // Optional second shift at the 240kHz stage, for a channel that is not exactly a quarter of the sample rate above the center.
+    // One turn of the oscillator, and the position in it.
+    // 240kHz 段での追加の周波数シフト（省略可）。チャンネルが中心からちょうどサンプルレートの 4 分の 1 上にない場合に使う。
+    // 発振器の 1 周分と、その中での位置。
+    private readonly float[]? _shiftCos, _shiftSin;
+    private int _shiftPhase;
     private float _previousI, _previousQ;
 
     /// <param name="channelCutoffHz">
@@ -41,7 +47,13 @@ public sealed class FmBaseband
     /// A frequency offset of this size gives an output of 1.
     /// この大きさの周波数偏移が出力 1 になる。
     /// </param>
-    public FmBaseband(double channelCutoffHz, double deviationHz)
+    /// <param name="channelOffsetHz">
+    /// Where the channel is, measured from the frequency the device tuning is aimed at. Several instances with
+    /// different offsets can receive neighbouring channels from the same samples.
+    /// デバイスの同調が狙っている周波数から見たチャンネルの位置。オフセットの違うインスタンスを複数使えば、
+    /// 同じサンプルから隣り合うチャンネルを同時に受信できる。
+    /// </param>
+    public FmBaseband(double channelCutoffHz, double deviationHz, int channelOffsetHz = 0)
     {
         float[] stage1 = FirDesign.LowPass(31, 70_000, InputSampleRateHz);
         _stage1I = new FirDecimator(stage1, 4);
@@ -54,6 +66,19 @@ public sealed class FmBaseband
         _channelQ = new FirDecimator(channel, 1);
         _scale = (float)(OutputSampleRateHz / (2 * Math.PI * deviationHz));
         _channelBandwidthHz = 2 * channelCutoffHz;
+        if (channelOffsetHz != 0)
+        {
+            const int MidRateHz = InputSampleRateHz / 4;
+            int period = MidRateHz / (int)System.Numerics.BigInteger.GreatestCommonDivisor(MidRateHz, Math.Abs(channelOffsetHz));
+            _shiftCos = new float[period];
+            _shiftSin = new float[period];
+            for (int n = 0; n < period; n++)
+            {
+                double angle = 2 * Math.PI * channelOffsetHz * n / MidRateHz;
+                _shiftCos[n] = (float)Math.Cos(angle);
+                _shiftSin[n] = (float)Math.Sin(angle);
+            }
+        }
     }
 
     /// <summary>
@@ -102,6 +127,23 @@ public sealed class FmBaseband
 
         int midCount = _stage1I.Process(_rawI.AsSpan(0, sampleCount), _midI);
         _stage1Q.Process(_rawQ.AsSpan(0, sampleCount), _midQ);
+        if (_shiftCos is not null && _shiftSin is not null)
+        {
+            // Multiply by exp(-j·2π·offset·n), which moves the channel to zero frequency.
+            // exp(-j·2π·オフセット·n) を掛け、チャンネルをゼロ周波数に移す。
+            int shift = _shiftPhase;
+            for (int n = 0; n < midCount; n++)
+            {
+                float i = _midI[n], q = _midQ[n], c = _shiftCos[shift], s = _shiftSin[shift];
+                _midI[n] = i * c + q * s;
+                _midQ[n] = q * c - i * s;
+                if (++shift == _shiftCos.Length)
+                {
+                    shift = 0;
+                }
+            }
+            _shiftPhase = shift;
+        }
         int count = _stage2I.Process(_midI.AsSpan(0, midCount), _wideI);
         _stage2Q.Process(_midQ.AsSpan(0, midCount), _wideQ);
         _channelI.Process(_wideI.AsSpan(0, count), _chanI);

@@ -4,7 +4,7 @@
         xmlns:loc="clr-namespace:RtlAir.Radar.Localization"
         xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
         Title="{loc:Loc AppTitle}"
-        Width="1180" Height="720" MinWidth="900" MinHeight="560"
+        Width="1340" Height="760" MinWidth="1060" MinHeight="600"
         WindowStartupLocation="CenterScreen">
 
     <Window.Resources>
@@ -34,6 +34,7 @@
 
     <Grid Margin="20">
         <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="160" />
             <ColumnDefinition Width="210" />
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="270" />
@@ -41,7 +42,26 @@
 
         <!-- Left: device, gain, statistics, start button -->
         <!-- 左：デバイス、ゲイン、統計、開始ボタン -->
-        <DockPanel Grid.Column="0" Margin="0,0,12,0" LastChildFill="False">
+        <!-- Far left: the menu that chooses the function. Locked while receiving or recording. -->
+        <!-- 左端：機能を選ぶメニュー。受信中と録音中は変更できない。 -->
+        <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,12,0" Padding="8,16,8,8">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Style="{StaticResource Caption}" Margin="8,0,0,8"
+                           Text="{loc:Loc NavLabel}" />
+                <ListBox ItemsSource="{Binding Signals}" SelectedItem="{Binding SelectedSignal}"
+                         IsEnabled="{Binding CanChangeSignal}"
+                         BorderThickness="0" Background="Transparent"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Margin="0,4" TextWrapping="Wrap" Text="{Binding Name}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <DockPanel Grid.Column="1" Margin="0,0,12,0" LastChildFill="False">
             <TextBlock DockPanel.Dock="Bottom" Margin="2,12,2,0" FontSize="12" TextWrapping="Wrap"
                        Text="{Binding StatusText}">
                 <TextBlock.Style>
@@ -59,11 +79,6 @@
                     Style="{DynamicResource AccentButtonStyle}"
                     Content="{Binding ToggleText}" Command="{Binding ToggleCommand}" />
 
-            <!-- Which signal to receive. Locked while receiving. -->
-            <!-- 受信する信号の種類。受信中は変更できない。 -->
-            <ComboBox DockPanel.Dock="Top" Margin="0,0,0,12" HorizontalAlignment="Stretch"
-                      ItemsSource="{Binding Signals}" DisplayMemberPath="Name"
-                      SelectedItem="{Binding SelectedSignal}" IsEnabled="{Binding CanChangeSignal}" />
 
             <Border DockPanel.Dock="Top" Style="{StaticResource Card}">
                 <StackPanel>
@@ -107,7 +122,8 @@
                 </StackPanel>
             </Border>
 
-            <Border DockPanel.Dock="Top" Style="{StaticResource Card}">
+            <Border DockPanel.Dock="Top" Style="{StaticResource Card}"
+                    Visibility="{Binding IsRadar, Converter={StaticResource BoolToVisibility}}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource Caption}" Text="{Binding StatsCountLabel}" />
                     <TextBlock Style="{StaticResource Stat}" Margin="0,2,0,10" Text="{Binding CountText}" />
@@ -119,17 +135,114 @@
             </Border>
         </DockPanel>
 
-        <!-- Middle: map -->
-        <!-- 中央：地図 -->
-        <Border Grid.Column="1" CornerRadius="8" BorderThickness="1"
-                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
-                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
-            <wv2:WebView2 x:Name="Map" Margin="1" />
+        <!-- Middle: the map, and below it the most recent decoded messages -->
+        <!-- 中央：地図。その下に、直近に復号したメッセージ -->
+        <Grid Grid.Column="2" Visibility="{Binding IsRadar, Converter={StaticResource BoolToVisibility}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="170" />
+            </Grid.RowDefinitions>
+            <Border CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+                <wv2:WebView2 x:Name="Map" Margin="1" />
+            </Border>
+            <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="12,12,12,8">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Caption}" Margin="4,0,0,6"
+                               Text="{loc:Loc LogLabel}" />
+                    <ListBox x:Name="LogList" ItemsSource="{Binding Log}"
+                             BorderThickness="0" Background="Transparent"
+                             FontFamily="Consolas" FontSize="12"
+                             ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Padding" Value="4,1" />
+                                <Setter Property="MinHeight" Value="0" />
+                                <Setter Property="Focusable" Value="False" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <ContentPresenter Margin="{TemplateBinding Padding}" />
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- Middle, on the recording page: what to record, the progress, and what the recorded file looks like -->
+        <!-- 中央（録音のページ）：何を録音するか、進行状況、録音したファイルの状態 -->
+        <Border Grid.Column="2" Style="{StaticResource Card}" Margin="0" Padding="24,20"
+                DataContext="{Binding Recorder}"
+                Visibility="{Binding DataContext.IsIq, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVisibility}}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel MaxWidth="560" HorizontalAlignment="Left">
+                    <TextBlock FontSize="18" FontWeight="SemiBold" Text="{loc:Loc SignalIq}" />
+                    <TextBlock Style="{StaticResource Caption}" Margin="0,6,0,18" TextWrapping="Wrap" Text="{loc:Loc IqHint}" />
+
+                    <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc IqFrequencyLabel}" />
+                    <TextBox Margin="0,4,0,12" Width="180" HorizontalAlignment="Left" IsEnabled="{Binding CanEdit}"
+                             Text="{Binding FrequencyText, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc IqSecondsLabel}" />
+                    <TextBox Margin="0,4,0,12" Width="180" HorizontalAlignment="Left" IsEnabled="{Binding CanEdit}"
+                             Text="{Binding SecondsText, UpdateSourceTrigger=PropertyChanged}" />
+                    <CheckBox IsEnabled="{Binding CanEdit}" IsChecked="{Binding AutoGain}" Content="{loc:Loc IqAutoGain}" />
+                    <TextBlock Style="{StaticResource Caption}" Margin="0,4,0,0" TextWrapping="Wrap" Text="{loc:Loc IqGainHint}" />
+
+                    <StackPanel Margin="0,20,0,0"
+                                Visibility="{Binding IsRecording, Converter={StaticResource BoolToVisibility}}">
+                        <ProgressBar Height="6" Minimum="0" Maximum="100" Value="{Binding ProgressPercent, Mode=OneWay}" />
+                        <TextBlock Style="{StaticResource Caption}" Margin="0,6,0,0" Text="{Binding ProgressText}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,20,0,0"
+                                Visibility="{Binding HasResult, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc IqFileLabel}" />
+                        <TextBox Margin="0,4,0,4" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0"
+                                 Background="Transparent" Padding="0" Text="{Binding FilePath, Mode=OneWay}" />
+                        <TextBlock Style="{StaticResource Caption}" Text="{Binding LengthText}" />
+                        <Button Margin="0,10,0,0" HorizontalAlignment="Left" Content="{loc:Loc IqOpenFolder}"
+                                Command="{Binding OpenFolderCommand}" />
+                        <TextBlock Margin="0,14,0,0" TextWrapping="Wrap" Text="{Binding NoteText}"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   Visibility="{Binding HasNote, Converter={StaticResource BoolToVisibility}}" />
+
+                        <StackPanel Margin="0,16,0,0"
+                                    Visibility="{Binding HasReport, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding VerdictText}" />
+                            <Grid Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Style="{StaticResource Caption}" Margin="0,0,24,6" Text="{loc:Loc IqChannelLabel}" />
+                                <TextBlock Grid.Row="0" Grid.Column="1" FontSize="12" Text="{Binding ChannelText}" />
+                                <TextBlock Grid.Row="1" Style="{StaticResource Caption}" Margin="0,0,24,6" Text="{loc:Loc IqPowerLabel}" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" FontSize="12" Text="{Binding PowerText}" />
+                                <TextBlock Grid.Row="2" Style="{StaticResource Caption}" Margin="0,0,24,6" Text="{loc:Loc IqClippedLabel}" />
+                                <TextBlock Grid.Row="2" Grid.Column="1" FontSize="12" Text="{Binding ClippedText}" />
+                                <TextBlock Grid.Row="3" Style="{StaticResource Caption}" Margin="0,0,24,6" Text="{loc:Loc IqDcLabel}" />
+                                <TextBlock Grid.Row="3" Grid.Column="1" FontSize="12" Text="{Binding DcText}" />
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
         </Border>
 
-        <!-- Right: list of aircraft, or of stations when receiving APRS -->
-        <!-- 右：航空機のリスト。APRS を受信するときは局のリスト -->
-        <DockPanel Grid.Column="2" Margin="12,0,0,0">
+        <!-- Right: list of aircraft, of stations when receiving APRS, or of ships when receiving AIS -->
+        <!-- 右：航空機のリスト。APRS を受信するときは局、AIS を受信するときは船のリスト -->
+        <DockPanel Grid.Column="3" Margin="12,0,0,0">
             <!-- Language. The choice is saved and shared by both apps. -->
             <!-- 言語。選択は保存され、2 つのアプリで共有される。 -->
             <Grid DockPanel.Dock="Bottom">
@@ -209,7 +322,8 @@
                                Text="{loc:Loc DetailsSource}" />
                 </StackPanel>
             </Border>
-        <Border Style="{StaticResource Card}" Padding="12,16,12,8">
+        <Border Style="{StaticResource Card}" Padding="12,16,12,8"
+                Visibility="{Binding IsRadar, Converter={StaticResource BoolToVisibility}}">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Top" Style="{StaticResource Caption}" Margin="4,0,0,8"
                            Text="{Binding ListLabel}" />
@@ -230,6 +344,33 @@
                                         <TextBlock FontWeight="SemiBold" Text="{Binding Name}" />
                                         <TextBlock FontSize="11" Text="{Binding DetailText}" TextTrimming="CharacterEllipsis"
                                                    ToolTip="{Binding DetailText}"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                                   Visibility="{Binding HasDetail, Converter={StaticResource BoolToVisibility}}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="8,0,0,0" HorizontalAlignment="Right">
+                                        <TextBlock HorizontalAlignment="Right" Text="{Binding DistanceText}" />
+                                        <TextBlock FontSize="11" HorizontalAlignment="Right" Text="{Binding AgeText}"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <ListBox ItemsSource="{Binding Vessels}" SelectedItem="{Binding SelectedVessel}"
+                             BorderThickness="0" Background="Transparent"
+                             HorizontalContentAlignment="Stretch"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             Visibility="{Binding IsAis, Converter={StaticResource BoolToVisibility}}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,2" ToolTip="{Binding TooltipText}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock FontWeight="SemiBold" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock FontSize="11" Text="{Binding DetailText}" TextTrimming="CharacterEllipsis"
                                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                                    Visibility="{Binding HasDetail, Converter={StaticResource BoolToVisibility}}" />
                                     </StackPanel>

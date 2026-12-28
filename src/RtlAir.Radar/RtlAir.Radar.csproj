@@ -22,6 +22,7 @@
     <ProjectReference Include="..\RtlAir.Device\RtlAir.Device.csproj" />
     <ProjectReference Include="..\RtlAir.Adsb\RtlAir.Adsb.csproj" />
     <ProjectReference Include="..\RtlAir.Aprs\RtlAir.Aprs.csproj" />
+    <ProjectReference Include="..\RtlAir.Ais\RtlAir.Ais.csproj" />
   </ItemGroup>
 
   <ItemGroup>

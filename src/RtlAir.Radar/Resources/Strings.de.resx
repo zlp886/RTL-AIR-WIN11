@@ -52,4 +52,48 @@
   <data name="DetailsAircraftUnknown" xml:space="preserve"><value>Dieses Flugzeug ist nicht in der Datenbank.</value></data>
   <data name="DetailsFailed" xml:space="preserve"><value>Abfrage fehlgeschlagen. Internetverbindung prüfen.</value></data>
   <data name="DetailsSource" xml:space="preserve"><value>Routen- und Flugzeugdaten: adsbdb.com. Die Route ist die für das Rufzeichen hinterlegte.</value></data>
+  <data name="StatsVessels" xml:space="preserve"><value>Schiffe</value></data>
+  <data name="StatsMessagesTotal" xml:space="preserve"><value>Nachrichten</value></data>
+  <data name="ListLabelAis" xml:space="preserve"><value>Schiffe</value></data>
+  <data name="ListEmptyAis" xml:space="preserve"><value>Noch keine Schiffe. AIS reicht nur so weit, wie die Antenne sehen kann, also ans Fenster zur Wasserseite stellen.</value></data>
+  <data name="StatusReceivingAis" xml:space="preserve"><value>Empfange AIS auf 161,975 und 162,025 MHz</value></data>
+  <data name="StatusDemoAis" xml:space="preserve"><value>Demomodus: simulierte Schiffe, keine echten Daten</value></data>
+  <data name="VesselBaseStation" xml:space="preserve"><value>Landstation</value></data>
+  <data name="VesselAidToNavigation" xml:space="preserve"><value>Seezeichen</value></data>
+  <data name="ShipFishing" xml:space="preserve"><value>Fischerei</value></data>
+  <data name="ShipTug" xml:space="preserve"><value>Schlepper</value></data>
+  <data name="ShipDredger" xml:space="preserve"><value>Bagger</value></data>
+  <data name="ShipMilitary" xml:space="preserve"><value>Militär</value></data>
+  <data name="ShipSailing" xml:space="preserve"><value>Segelschiff</value></data>
+  <data name="ShipPleasure" xml:space="preserve"><value>Sportboot</value></data>
+  <data name="ShipHighSpeed" xml:space="preserve"><value>Schnellfähre</value></data>
+  <data name="ShipPilot" xml:space="preserve"><value>Lotse</value></data>
+  <data name="ShipRescue" xml:space="preserve"><value>Seenotrettung</value></data>
+  <data name="ShipLawEnforcement" xml:space="preserve"><value>Behörde</value></data>
+  <data name="ShipPassenger" xml:space="preserve"><value>Passagierschiff</value></data>
+  <data name="ShipCargo" xml:space="preserve"><value>Frachter</value></data>
+  <data name="ShipTanker" xml:space="preserve"><value>Tanker</value></data>
+  <data name="ShipOther" xml:space="preserve"><value>Sonstige</value></data>
+  <data name="NavLabel" xml:space="preserve"><value>Funktion</value></data>
+  <data name="SignalIq" xml:space="preserve"><value>IQ-Aufnahme</value></data>
+  <data name="LogLabel" xml:space="preserve"><value>Nachrichten</value></data>
+  <data name="IqHint" xml:space="preserve"><value>Schreibt die Rohdaten des Geräts (8-Bit-IQ, 960 kHz) in eine Datei und prüft anschließend, ob auf der Mittenfrequenz ein Signal liegt.</value></data>
+  <data name="IqFrequencyLabel" xml:space="preserve"><value>Mittenfrequenz (MHz)</value></data>
+  <data name="IqSecondsLabel" xml:space="preserve"><value>Dauer (Sekunden)</value></data>
+  <data name="IqAutoGain" xml:space="preserve"><value>Automatische Verstärkung</value></data>
+  <data name="IqGainHint" xml:space="preserve"><value>Ist dies aus, gilt die Tuner-Verstärkung links.</value></data>
+  <data name="IqFileLabel" xml:space="preserve"><value>Datei</value></data>
+  <data name="IqOpenFolder" xml:space="preserve"><value>Ordner öffnen</value></data>
+  <data name="IqAnalyzing" xml:space="preserve"><value>Aufnahme wird geprüft…</value></data>
+  <data name="IqTooShort" xml:space="preserve"><value>Die Aufnahme ist zu kurz für eine Prüfung.</value></data>
+  <data name="IqChannelLabel" xml:space="preserve"><value>Innerhalb ±100 kHz, über dem Grundrauschen</value></data>
+  <data name="IqPowerLabel" xml:space="preserve"><value>Mittlere Leistung</value></data>
+  <data name="IqClippedLabel" xml:space="preserve"><value>Übersteuerte Abtastwerte</value></data>
+  <data name="IqDcLabel" xml:space="preserve"><value>Gleichanteil</value></data>
+  <data name="IqVerdictClear" xml:space="preserve"><value>Auf der Mittenfrequenz liegt ein deutliches Signal.</value></data>
+  <data name="IqVerdictWeak" xml:space="preserve"><value>Auf der Mittenfrequenz liegt ein Signal, aber es ist schwach.</value></data>
+  <data name="IqVerdictNone" xml:space="preserve"><value>Kein deutliches Signal auf der Mittenfrequenz.</value></data>
+  <data name="ErrorIqInput" xml:space="preserve"><value>Frequenz von 24 bis 1766 MHz und Dauer von 1 bis 60 Sekunden eingeben.</value></data>
+  <data name="ErrorIqFile" xml:space="preserve"><value>Die Aufnahme lässt sich nicht schreiben: {0}</value></data>
+  <data name="StatusRecording" xml:space="preserve"><value>Nehme {0:F3} MHz auf</value></data>
 </root>

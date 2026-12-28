@@ -20,6 +20,24 @@ public partial class MainWindow : Window
 
     private readonly MainViewModel _viewModel = new();
     private bool _mapReady;
+    private bool _logScrollPending;
+
+    private static System.Windows.Controls.ScrollViewer? FindScrollViewer(DependencyObject parent)
+    {
+        for (int n = 0; n < VisualTreeHelper.GetChildrenCount(parent); n++)
+        {
+            DependencyObject child = VisualTreeHelper.GetChild(parent, n);
+            if (child is System.Windows.Controls.ScrollViewer viewer)
+            {
+                return viewer;
+            }
+            if (FindScrollViewer(child) is { } nested)
+            {
+                return nested;
+            }
+        }
+        return null;
+    }
 
     public MainWindow()
     {
@@ -31,6 +49,27 @@ public partial class MainWindow : Window
         _viewModel.StationMapUpdateRequested += UpdateStationMap;
         _viewModel.StationSelectionChanged += (name, moveMap) =>
             RunScript($"selectStation({JsonSerializer.Serialize(name)}, {(moveMap ? "true" : "false")})");
+        _viewModel.VesselMapUpdateRequested += UpdateVesselMap;
+        _viewModel.VesselSelectionChanged += (mmsi, moveMap) =>
+            RunScript($"selectVessel({JsonSerializer.Serialize(mmsi)}, {(moveMap ? "true" : "false")})");
+        // Keeps the newest line of the message log in view.
+        // メッセージログの最新の行が見えるようにしておく。
+        // The scrolling waits until the list has taken in the change; doing it inside the notification
+        // makes the list measure itself while it is still out of step with the collection.
+        // スクロールは、リストが変更を取り込み終わってから行う。通知の中で行うと、
+        // リストがコレクションと食い違ったままの状態で自分を測り直してしまう。
+        _viewModel.Log.CollectionChanged += (_, e) =>
+        {
+            if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add && !_logScrollPending)
+            {
+                _logScrollPending = true;
+                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, () =>
+                {
+                    _logScrollPending = false;
+                    FindScrollViewer(LogList)?.ScrollToEnd();
+                });
+            }
+        };
         _viewModel.SelectSignal(App.Signal);
         _viewModel.SelectWhenSeen(App.Select);
         Closed += (_, _) => _viewModel.Dispose();
@@ -140,6 +179,26 @@ public partial class MainWindow : Window
         RunScript($"updateStations({JsonSerializer.Serialize(payload)})");
     }
 
+    private void UpdateVesselMap(IReadOnlyList<VesselRow> vessels)
+    {
+        var payload = vessels.Select(v => new
+        {
+            mmsi = v.Mmsi,
+            name = v.Title,
+            lat = v.Latitude,
+            lon = v.Longitude,
+            dir = v.DirectionDegrees,
+            moving = v.IsMoving,
+            kind = v.Kind switch
+            {
+                RtlAir.Ais.VesselKind.BaseStation => "base",
+                RtlAir.Ais.VesselKind.AidToNavigation => "aid",
+                _ => "ship",
+            },
+        });
+        RunScript($"updateVessels({JsonSerializer.Serialize(payload)})");
+    }
+
     private void RunScript(string script)
     {
         if (_mapReady)
@@ -165,6 +224,11 @@ public partial class MainWindow : Window
             && root.TryGetProperty("name", out JsonElement name) && name.GetString() is { } station)
         {
             _viewModel.SelectStationFromMap(station);
+        }
+        else if (type.GetString() == "selectVessel"
+            && root.TryGetProperty("mmsi", out JsonElement mmsi) && mmsi.GetString() is { } vessel)
+        {
+            _viewModel.SelectVesselFromMap(vessel);
         }
     }
 

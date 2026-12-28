@@ -56,4 +56,48 @@
   <data name="DetailsAircraftUnknown" xml:space="preserve"><value>この機体はデータベースにありません。</value></data>
   <data name="DetailsFailed" xml:space="preserve"><value>照会に失敗しました。インターネット接続を確認してください。</value></data>
   <data name="DetailsSource" xml:space="preserve"><value>経路と機体のデータ：adsbdb.com。経路はコールサインに対して登録されているものです。</value></data>
+  <data name="StatsVessels" xml:space="preserve"><value>船</value></data>
+  <data name="StatsMessagesTotal" xml:space="preserve"><value>メッセージ</value></data>
+  <data name="ListLabelAis" xml:space="preserve"><value>船リスト</value></data>
+  <data name="ListEmptyAis" xml:space="preserve"><value>まだ船を受信していません。AIS はアンテナから見通せる範囲にしか届かないので、水辺に面した窓際に置いてください。</value></data>
+  <data name="StatusReceivingAis" xml:space="preserve"><value>161.975 MHz と 162.025 MHz の AIS を受信中</value></data>
+  <data name="StatusDemoAis" xml:space="preserve"><value>デモモード：模擬の船です。実データではありません</value></data>
+  <data name="VesselBaseStation" xml:space="preserve"><value>陸上局</value></data>
+  <data name="VesselAidToNavigation" xml:space="preserve"><value>航路標識</value></data>
+  <data name="ShipFishing" xml:space="preserve"><value>漁船</value></data>
+  <data name="ShipTug" xml:space="preserve"><value>タグボート</value></data>
+  <data name="ShipDredger" xml:space="preserve"><value>浚渫船</value></data>
+  <data name="ShipMilitary" xml:space="preserve"><value>軍用</value></data>
+  <data name="ShipSailing" xml:space="preserve"><value>帆船</value></data>
+  <data name="ShipPleasure" xml:space="preserve"><value>プレジャーボート</value></data>
+  <data name="ShipHighSpeed" xml:space="preserve"><value>高速船</value></data>
+  <data name="ShipPilot" xml:space="preserve"><value>水先船</value></data>
+  <data name="ShipRescue" xml:space="preserve"><value>捜索救助</value></data>
+  <data name="ShipLawEnforcement" xml:space="preserve"><value>法執行</value></data>
+  <data name="ShipPassenger" xml:space="preserve"><value>旅客船</value></data>
+  <data name="ShipCargo" xml:space="preserve"><value>貨物船</value></data>
+  <data name="ShipTanker" xml:space="preserve"><value>タンカー</value></data>
+  <data name="ShipOther" xml:space="preserve"><value>その他</value></data>
+  <data name="NavLabel" xml:space="preserve"><value>機能</value></data>
+  <data name="SignalIq" xml:space="preserve"><value>IQ 録音</value></data>
+  <data name="LogLabel" xml:space="preserve"><value>メッセージ</value></data>
+  <data name="IqHint" xml:space="preserve"><value>デバイスからの生のサンプル（8 ビット IQ、960 kHz）をファイルに記録し、中心周波数に信号があるかを確認します。</value></data>
+  <data name="IqFrequencyLabel" xml:space="preserve"><value>中心周波数（MHz）</value></data>
+  <data name="IqSecondsLabel" xml:space="preserve"><value>長さ（秒）</value></data>
+  <data name="IqAutoGain" xml:space="preserve"><value>自動ゲイン</value></data>
+  <data name="IqGainHint" xml:space="preserve"><value>オフのときは、左のチューナーゲインを使います。</value></data>
+  <data name="IqFileLabel" xml:space="preserve"><value>ファイル</value></data>
+  <data name="IqOpenFolder" xml:space="preserve"><value>フォルダーを開く</value></data>
+  <data name="IqAnalyzing" xml:space="preserve"><value>録音を確認中…</value></data>
+  <data name="IqTooShort" xml:space="preserve"><value>録音が短すぎて確認できません。</value></data>
+  <data name="IqChannelLabel" xml:space="preserve"><value>±100 kHz 以内、ノイズフロアとの差</value></data>
+  <data name="IqPowerLabel" xml:space="preserve"><value>平均電力</value></data>
+  <data name="IqClippedLabel" xml:space="preserve"><value>クリップしたサンプル</value></data>
+  <data name="IqDcLabel" xml:space="preserve"><value>直流オフセット</value></data>
+  <data name="IqVerdictClear" xml:space="preserve"><value>中心周波数にはっきりした信号があります。</value></data>
+  <data name="IqVerdictWeak" xml:space="preserve"><value>中心周波数に信号がありますが、弱いです。</value></data>
+  <data name="IqVerdictNone" xml:space="preserve"><value>中心周波数にはっきりした信号はありません。</value></data>
+  <data name="ErrorIqInput" xml:space="preserve"><value>周波数は 24～1766 MHz、長さは 1～60 秒で入力してください。</value></data>
+  <data name="ErrorIqFile" xml:space="preserve"><value>録音を書き込めません：{0}</value></data>
+  <data name="StatusRecording" xml:space="preserve"><value>{0:F3} MHz を録音中</value></data>
 </root>

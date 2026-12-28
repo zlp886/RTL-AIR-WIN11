@@ -8,7 +8,7 @@ namespace RtlAir.Aprs;
 /// 位相カウンタをビットレートで進め、ゼロ交差のたびに少しだけ交差の位置へ引き寄せる。
 /// 予想される交差と交差の中間でビットを 1 つ読み取る。
 /// </summary>
-internal sealed class BitClock(double samplesPerBit, double gain)
+public sealed class BitClock(double samplesPerBit, double gain)
 {
     private readonly double _step = 1 / samplesPerBit;
     // Runs from -0.5 to 0.5. Crossings are expected at 0, and a bit is read at 0.5.
